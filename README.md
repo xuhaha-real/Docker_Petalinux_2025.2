@@ -183,7 +183,7 @@ serverip=<宿主机IP>
 也就是说，以下两种模式都成立：
 
 - **裸启动模式**：没有预装缓存，首次构建较慢，但流程完整可用
-- **带缓存模式**：提前导入 `downloads` / `sstate-cache` volume，构建更快
+- **带缓存模式**：提前导入 `downloads` / `sstate-cache` volume，导入后petalinux-build时构建更快
 
 因此：
 
@@ -200,7 +200,7 @@ serverip=<宿主机IP>
 - `/home/petalinux/downloads` 使用 Docker Volume：`petalinux-downloads`
 - `/home/petalinux/sstate-cache` 使用 Docker Volume：`petalinux-sstate`
 
-对应配置见 [docker-compose.yml](file:///C:/Users/xuhah/Documents/MyDocker/Petalinux_2025.2/docker-compose.yml)。
+对应配置见 [docker-compose.yml]。
 
 这意味着：
 
@@ -232,7 +232,7 @@ serverip=<宿主机IP>
 
 脚本位置：
 
-- [init-cache-volumes.sh](file:///C:/Users/xuhah/Documents/MyDocker/Petalinux_2025.2/scripts/init-cache-volumes.sh)
+- [scripts/init-cache-volumes.sh]
 
 默认行为：
 
@@ -267,7 +267,7 @@ chmod +x scripts/init-cache-volumes.sh
 
 脚本位置：
 
-- [import-cache-archives.sh](file:///C:/Users/xuhah/Documents/MyDocker/Petalinux_2025.2/scripts/import-cache-archives.sh)
+- [scripts/import-cache-archives.sh]
 
 默认行为：
 
@@ -312,8 +312,7 @@ SSTATE_ARCHIVE=/path/to/sstate-cache-volume.tar.gz \
 
 脚本位置：
 
-- [export-cache-volumes.sh](file:///C:/Users/xuhah/Documents/MyDocker/Petalinux_2025.2/scripts/export-cache-volumes.sh)
-
+- [scripts/export-cache-volumes.sh]
 使用方式：
 
 ```bash
@@ -373,4 +372,4 @@ chmod +x scripts/export-cache-volumes.sh
 - YAML
 - GitLens
 
-当前 Dev Container 配置见 [devcontainer.json](file:///C:/Users/xuhah/Documents/MyDocker/Petalinux_2025.2/.devcontainer/devcontainer.json)。
+当前 Dev Container 配置见 [devcontainer.json]
