@@ -1,0 +1,39 @@
+# Git 忽略规则
+
+# 缓存
+downloads/
+sstate-cache/
+
+# 导出产物
+cache-exports/
+downloads_*.tar.gz
+downloads-*.tar.gz
+sstate_*.tar.gz
+sstate-cache_*.tar.gz
+sstate-cache-*.tar.gz
+sstate-arm*.tar.gz
+
+# 共享与构建衍生目录
+share/
+projects/
+
+# 本地环境
+.env
+.env.local
+docker-compose.override.yml
+petalinux-v*-installer.run
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# 临时文件与日志
+*.log
+*.tmp
+*.swp
+
+# 操作系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,2 @@
+/home/petalinux/projects *(rw,sync,no_root_squash,no_subtree_check)
+/tftpboot *(rw,sync,no_root_squash,no_subtree_check)

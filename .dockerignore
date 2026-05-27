@@ -1,0 +1,41 @@
+# Docker 构建上下文忽略规则
+
+# 版本控制
+.git/
+.gitignore
+.gitattributes
+
+# 缓存
+downloads/
+sstate-cache/
+
+# 导出产物
+cache-exports/
+downloads_*.tar.gz
+downloads-*.tar.gz
+sstate_*.tar.gz
+sstate-cache_*.tar.gz
+sstate-cache-*.tar.gz
+sstate-arm*.tar.gz
+
+# 本地工作区与共享目录
+projects/
+share/
+
+# 本地环境
+.env
+.env.local
+docker-compose.override.yml
+
+# IDE / 编辑器
+.vscode/
+.idea/
+
+# 日志与临时文件
+*.log
+*.swp
+*.tmp
+
+# 操作系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,40 @@
+services:
+  petalinux:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PETALINUX_INSTALLER: ${PETALINUX_INSTALLER:-petalinux-v2025.2-11160223-installer.run}
+    image: petalinux:2025.2
+    container_name: petalinux-2025.2
+    volumes:
+      - petalinux-downloads:/home/petalinux/downloads
+      - petalinux-sstate:/home/petalinux/sstate-cache
+      - ./share:/home/petalinux/share
+    environment:
+      - PETALINUX=/opt/pkg/petalinux
+      - SSTATE_DIR=/home/petalinux/sstate-cache
+      - DL_DIR=/home/petalinux/downloads
+      - DISPLAY=${DISPLAY:-}
+      - HTTP_PROXY=${HTTP_PROXY:-}
+      - HTTPS_PROXY=${HTTPS_PROXY:-}
+      - ALL_PROXY=${ALL_PROXY:-}
+      - NO_PROXY=${NO_PROXY:-}
+    ports:
+      - "69:69/udp"
+      - "1111:111/tcp"
+      - "1111:111/udp"
+      - "2049:2049/tcp"
+      - "2049:2049/udp"
+      - "4000:4000/tcp"
+      - "4000:4000/udp"
+    hostname: ubuntu22
+    privileged: true
+    tty: true
+    stdin_open: true
+    user: petalinux
+    working_dir: /home/petalinux/projects
+
+volumes:
+  petalinux-downloads:
+  petalinux-sstate:

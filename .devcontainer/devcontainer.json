@@ -1,0 +1,38 @@
+{
+  "name": "PetaLinux 2025.2",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "petalinux",
+  "workspaceFolder": "/home/petalinux/projects",
+  "remoteUser": "petalinux",
+  "overrideCommand": false,
+  "shutdownAction": "stopCompose",
+  "workspaceMount": "source=petalinux-projects,target=/home/petalinux/projects,type=volume",
+  "mounts": [
+    "source=petalinux-vscode,target=/vscode,type=volume"
+  ],
+  "postCreateCommand": "bash -lc 'grep -qxF \"source /opt/pkg/petalinux/settings.sh\" ~/.bashrc || echo \"source /opt/pkg/petalinux/settings.sh\" >> ~/.bashrc'",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "files.watcherExclude": {
+          "**/build/**": true,
+          "**/tmp/**": true,
+          "**/sstate-cache/**": true,
+          "**/downloads/**": true
+        }
+      },
+      "extensions": [
+        "ms-vscode-remote.remote-containers",
+        "ms-azuretools.vscode-docker",
+        "ms-vscode.cpptools",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-python.python",
+        "redhat.vscode-yaml",
+        "eamodio.gitlens"
+      ]
+    }
+  }
+}

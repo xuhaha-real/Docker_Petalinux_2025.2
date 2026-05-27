@@ -1,0 +1,14 @@
+* text=auto
+
+# Shell 脚本保持 LF，避免容器内执行异常
+*.sh text eol=lf
+
+# Docker 相关文件保持 LF
+Dockerfile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Markdown 和忽略文件保持 LF
+*.md text eol=lf
+.dockerignore text eol=lf
+.gitattributes text eol=lf
